@@ -193,15 +193,16 @@ First 4 weeks lift **+22.37%** vs last 4 weeks **+7.46%**; weeks 15–16 **+3.67
 
 ## 5. Dashboard (M5)
 
-The Streamlit app is in [`dashboard/app.py`](dashboard/app.py). It reads the cleaned delivered-order parquet (`data/delivered_dashboard.parquet`, built by `analysis/run_analysis.py`) and includes:
+**Live URL:** <https://souhadra.github.io/zippto-night-owl/> (opens in incognito in ~2 seconds, no login).
+
+The canonical Streamlit app is in [`dashboard/app.py`](dashboard/app.py). It reads the cleaned delivered-order parquet (`data/delivered_dashboard.parquet`, built by `analysis/run_analysis.py`) and includes:
 
 - **Filters:** city, week range (1–16), hour band (six bands incl. 00–04 Night), experiment group, and a toggle to allocate night store cost.
 - **KPI cards:** orders, gross GMV, net GMV (incl. linked refunds), AOV, CM/order (with dynamically allocated city/week store cost), repeat rate (≥2 orders in view), on-time %, night share.
 - **Tabs:** Overview (orders/CM by hour, weekly trends, city CM), Unit economics (band × city build-up, night city waterfall, hourly table), Experiment (live weekly novelty + official readout/balance tables + live slice), Drill-down (city → store table, store × hour-band matrix, 500-row order table, CSV download), and **Ask the data** (deterministic chat interface for the key questions).
 - **Consistency:** with default filters (weeks 9–16, all cities/bands/groups) the KPI cards reproduce Q1–Q9, Q12 and the experiment tables.
 
-**Run locally:** `pip install -r requirements.txt && streamlit run dashboard/app.py`
-**Deploy:** push repo to GitHub → Streamlit Community Cloud → New app → select `dashboard/app.py` → paste the public URL at the top of this report.
+**Hosting:** GitHub Pages serves [`index.html`](../index.html) + [`site/app.js`](../site/app.js), a static mirror generated from the same parquet by [`analysis/build_static_dashboard.py`](../analysis/build_static_dashboard.py); [`stlite.html`](../stlite.html) runs the Streamlit app itself in the browser via Stlite. **Run locally:** `pip install -r requirements.txt && streamlit run dashboard/app.py` (or rebuild the static mirror with `python analysis/build_static_dashboard.py`). **Deploy:** push to the public GitHub repo → Pages from `main`/root serves the fast static dashboard; Streamlit Community Cloud can host `dashboard/app.py` directly (no secrets required).
 
 ---
 
@@ -286,7 +287,7 @@ A deterministic, query-backed "Ask the data" tab is built into the dashboard (no
 - One 8-week post-launch window (56 nights), 4 Indian cities; festive/holiday effects are not modelled separately (Diwali on 8 Nov 2026 fell in week 14, affecting both experiment arms, so it largely cancels in the treatment comparison but can move weekly totals and the forecast baseline), nor are competitor or rider-supply shocks. Forecast is a statistical baseline, not causal.
 - Delivered orders only per brief; assumptions: free-delivery fee waiver is already in `delivery_fee`; refunds are partial and linked by base order; store cost applies from launch night 1 (28 Sep) through 22 Nov (56 nights). If night store count or night eligibility changes, margin changes.
 - 163 delivered rows have discount > GMV; left unchanged and flagged. AOV/refund rate denominators use gross delivered GMV.
-- **Reproduce:** `pip install -r requirements.txt` → `python analysis/run_analysis.py` → `streamlit run dashboard/app.py` → `python analysis/build_report.py` (rebuilds PDFs).
+- **Reproduce:** `pip install -r requirements.txt` → `python analysis/run_analysis.py` → `python analysis/build_static_dashboard.py` → `python analysis/build_report.py` (rebuilds PDFs); `streamlit run dashboard/app.py` runs the canonical Streamlit app locally.
 
 ---
 

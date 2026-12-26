@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Zippto Night Owl — Live Dashboard</title>
+  <meta name="description" content="Zippto Night Owl: late-night unit economics, free-delivery experiment and 4-week forecast on 316,981 cleaned delivered orders.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ctext y=%22.9em%22 font-size=%2290%22%3E%F0%9F%8C%99%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="./site/style.css">
+</head>
+<body>
+  <div id="loading">
+    <div class="loading-card">
+      <div class="moon">🌙</div>
+      <h1>Zippto Night Owl — live dashboard</h1>
+      <p>Loading 316,981 cleaned delivered orders and all experiment / forecast tables…</p>
+      <div class="loadbar"><span></span></div>
+      <p id="loading-detail" class="muted">No login required. The data file is ~10 MB compressed and decompresses in your browser.</p>
+    </div>
+  </div>
+
+  <div id="app" hidden>
+    <aside class="sidebar">
+      <h2>🌙 Night Owl filters</h2>
+      <p class="muted small">Delivered, cleaned orders (317k, 16 weeks). Night = 00:00–04:00 IST. Launch = week 9 (28 Sep 2026).</p>
+
+      <div class="filter-group">
+        <div class="filter-title">City</div>
+        <div id="city-filter" class="check-list"></div>
+      </div>
+
+      <div class="filter-group">
+        <div class="filter-title">Week range <span id="week-label" class="week-label">weeks 9–16</span></div>
+        <div class="week-sliders">
+          <label>From <input type="range" id="week-min" min="1" max="16" value="9"></label>
+          <label>To <input type="range" id="week-max" min="1" max="16" value="16"></label>
+        </div>
+        <div class="week-ticks"><span>1 · 3 Aug</span><span>9 · launch</span><span>16 · 22 Nov</span></div>
+      </div>
+
+      <div class="filter-group">
+        <div class="filter-title">Hour band</div>
+        <div id="band-filter" class="check-list"></div>
+      </div>
+
+      <div class="filter-group">
+        <div class="filter-title">Experiment group</div>
+        <div id="group-filter" class="check-list"></div>
+      </div>
+
+      <div class="filter-group">
+        <label class="toggle"><input type="checkbox" id="include-store-cost" checked> Allocate night store cost (₹2,300 / store-night)</label>
+      </div>
+
+      <button id="reset-btn" class="ghost-btn" type="button">Reset to default (launch weeks)</button>
+
+      <details class="defs" open>
+        <summary><strong>Definitions</strong></summary>
+        <ul>
+          <li><b>Night</b> = 00:00–03:59 IST; day = everything else.</li>
+          <li><b>GMV</b> = gross order value; <b>Net GMV</b> = GMV + linked refund rows.</li>
+          <li><b>Net revenue</b> = 22% × (GMV − discount) + delivery fee.</li>
+          <li><b>CM / order</b> = net revenue − rider cost (by hour) − ₹7 packaging − night store cost.</li>
+          <li><b>Store cost</b> = ₹2,300 × night-enabled stores × nights in scope, spread over night orders in scope.</li>
+        </ul>
+      </details>
+
+      <div class="sidebar-links">
+        <a href="./report/report.pdf" target="_blank" rel="noopener">PDF report (15 pages)</a>
+        <a href="./report/cfo_memo.pdf" target="_blank" rel="noopener">1-page CFO memo</a>
+        <a href="https://github.com/Souhadra/zippto-night-owl" target="_blank" rel="noopener">GitHub repo + SQL</a>
+      </div>
+    </aside>
+
+    <main>
+      <header class="page-head">
+        <h1>Zippto Night Owl — are late-night orders making or losing money?</h1>
+        <p class="subtitle">Data Analyst (Gen AI) · BuildZippto Night Owl · cleaned delivered orders, IST timestamps, deduplicated, test orders removed</p>
+        <p id="view-summary" class="view-summary"></p>
+      </header>
+
+      <div id="empty-warning" class="warning" hidden>Select at least one city, hour band and experiment group.</div>
+      <div id="no-data-warning" class="warning" hidden>No orders match the current filters.</div>
+
+      <section id="kpi-grid" class="kpi-grid"></section>
+      <p id="store-caption" class="caption"></p>
+
+      <nav class="tabs" role="tablist">
+        <button class="tab-btn active" data-tab="overview" role="tab">📊 Overview</button>
+        <button class="tab-btn" data-tab="economics" role="tab">💸 Unit economics</button>
+        <button class="tab-btn" data-tab="experiment" role="tab">🧪 Experiment</button>
+        <button class="tab-btn" data-tab="drilldown" role="tab">🔎 Drill-down</button>
+        <button class="tab-btn" data-tab="ask" role="tab">💬 Ask the data</button>
+      </nav>
+
+      <!-- Overview -->
+      <section id="tab-overview" class="tab-panel active">
+        <div class="grid-2">
+          <div class="card"><div id="chart-hour-orders" class="chart"></div></div>
+          <div class="card"><div id="chart-hour-cm" class="chart"></div></div>
+        </div>
+        <div class="grid-2">
+          <div class="card"><div id="chart-weekly" class="chart"></div></div>
+          <div class="card"><div id="chart-city-cm" class="chart"></div></div>
+        </div>
+        <div class="grid-2">
+          <div class="card"><div id="chart-night-week" class="chart"></div></div>
+          <div class="card"><div id="chart-week-group" class="chart"></div></div>
+        </div>
+      </section>
+
+      <!-- Unit economics -->
+      <section id="tab-economics" class="tab-panel">
+        <h3>Contribution margin build-up</h3>
+        <div class="formula">CM per order = 0.22 × (GMV − discount) + delivery fee − rider cost − ₹7 packaging − allocated night store cost</div>
+        <div class="card table-wrap"><table id="ue-table" class="data-table"></table></div>
+
+        <h3>Are night orders margin-positive?</h3>
+        <div id="night-empty" class="info" hidden>No night orders in the current filter (night = 00:00–04:00 IST).</div>
+        <div id="night-content">
+          <div id="night-kpis" class="kpi-grid four"></div>
+          <div class="card"><div id="chart-night-city" class="chart tall"></div></div>
+        </div>
+
+        <h3>Hourly unit economics</h3>
+        <div class="card table-wrap"><table id="hourly-table" class="data-table"></table></div>
+      </section>
+
+      <!-- Experiment -->
+      <section id="tab-experiment" class="tab-panel">
+        <h3>Free-delivery experiment: readout</h3>
+        <p class="caption">Randomised at customer level on 28 Sep 2026 (free delivery waives the night delivery fee, ₹25 in control). Official readout uses all cleaned delivered orders since launch; the novelty chart below responds to city/week filters.</p>
+        <div class="card table-wrap"><table id="exp-main-table" class="data-table"></table></div>
+
+        <h4>Novelty effect — lift decays to zero over the 8 weeks</h4>
+        <div class="grid-2">
+          <div class="card"><div id="chart-novelty" class="chart"></div></div>
+          <div class="card"><div id="chart-novelty-lift" class="chart"></div></div>
+        </div>
+        <div class="card table-wrap"><table id="novelty-table" class="data-table"></table></div>
+
+        <div class="grid-2">
+          <div>
+            <h4>Randomisation checks</h4>
+            <div class="card table-wrap"><table id="balance-table" class="data-table"></table></div>
+          </div>
+          <div>
+            <h4>Novelty / robustness tests</h4>
+            <div class="card table-wrap"><table id="novelty-tests-table" class="data-table"></table></div>
+          </div>
+        </div>
+
+        <h4>Live experiment slice (responds to filters)</h4>
+        <div id="live-exp-empty" class="info" hidden>Select both experiment groups to compare live slices.</div>
+        <div class="card table-wrap"><table id="live-exp-table" class="data-table"></table></div>
+      </section>
+
+      <!-- Drill-down -->
+      <section id="tab-drilldown" class="tab-panel">
+        <h3>Drill-down: city → store</h3>
+        <label class="inline-label">City <select id="drill-city"></select></label>
+        <div class="card table-wrap"><table id="store-table" class="data-table"></table></div>
+
+        <h4>Store × hour band matrix (orders)</h4>
+        <div class="card table-wrap"><table id="matrix-table" class="data-table"></table></div>
+
+        <h4>Order-level drill-down (first 500 rows of current filter)</h4>
+        <div class="card table-wrap tall-table"><table id="orders-table" class="data-table small-table"></table></div>
+        <div class="download-row">
+          <button id="download-csv" class="primary-btn" type="button">⬇ Download filtered orders (CSV)</button>
+          <span id="download-note" class="muted small"></span>
+        </div>
+      </section>
+
+      <!-- Ask the data -->
+      <section id="tab-ask" class="tab-panel">
+        <h3>💬 Ask the data</h3>
+        <p class="caption">Deterministic, query-backed answers from the cleaned data (no external LLM key needed). Try a suggested question or type your own.</p>
+        <div id="suggestions" class="suggestions"></div>
+        <form id="ask-form" class="ask-form">
+          <input id="ask-input" type="text" placeholder="Ask the data…" autocomplete="off">
+          <button type="submit" class="primary-btn">Ask</button>
+        </form>
+        <div id="chat-log" class="chat-log"></div>
+      </section>
+
+      <footer class="foot">
+        Built from cleaned delivered orders in <code>sql/01_clean.sql</code> / <code>sql/02_answers.sql</code> ·
+        Reproduce: <code>python analysis/run_analysis.py</code> · Streamlit source: <code>dashboard/app.py</code> ·
+        Static site generator: <code>analysis/build_static_dashboard.py</code>
+      </footer>
+    </main>
+  </div>
+
+  <script src="https://cdn.plot.ly/plotly-cartesian-2.35.2.min.js"></script>
+  <script src="./site/app.js"></script>
+</body>
+</html>

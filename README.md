@@ -4,10 +4,12 @@
 
 - **Report PDF:** [`report/report.pdf`](report/report.pdf) (15 pages; Markdown source: [`report/report.md`](report/report.md))
 - **CFO memo (1 page):** [`report/cfo_memo.pdf`](report/cfo_memo.pdf)
-- **Dashboard:** Streamlit app in [`dashboard/app.py`](dashboard/app.py) — deploy from this repo to Streamlit Community Cloud and paste the live URL here: `<PASTE_STREAMLIT_URL>`
+- **Repo:** <https://github.com/Souhadra/zippto-night-owl> (public)
+- **Live dashboard:** <https://souhadra.github.io/zippto-night-owl/> — opens in ~2 seconds, **no login** (fast static mirror of the Streamlit app, built from the same cleaned parquet)
 - **Answer table with queries:** [`outputs/answer_table.md`](outputs/answer_table.md) · [`outputs/answer_table.csv`](outputs/answer_table.csv)
 - **SQL:** [`sql/01_clean.sql`](sql/01_clean.sql) (cleaning) · [`sql/02_answers.sql`](sql/02_answers.sql) (12 questions)
-- **Reproduce everything:** `python analysis/run_analysis.py` → `python analysis/build_report.py`
+- **Dashboard source:** [`dashboard/app.py`](dashboard/app.py) (canonical Streamlit app; also runs fully in-browser at [`stlite.html`](stlite.html)) · static mirror: [`index.html`](index.html) + [`site/app.js`](site/app.js)
+- **Reproduce everything:** `python analysis/run_analysis.py` → `python analysis/build_static_dashboard.py` → `python analysis/build_report.py`
 
 ---
 
@@ -74,7 +76,11 @@ zippto/
 │  ├─ 01_clean.sql           # DuckDB cleaning: timezone, city, dedupe, refund linkage, views
 │  └─ 02_answers.sql         # 12 numbered queries
 ├─ dashboard/
-│  └─ app.py                 # Streamlit dashboard (filters, drill-down, experiment, Ask the data)
+│  └─ app.py                 # canonical Streamlit dashboard (filters, drill-down, experiment, Ask the data)
+├─ index.html, stlite.html   # GitHub Pages live dashboard (fast static mirror) + in-browser Stlite runner
+├─ site/
+│  ├─ app.js, style.css      # mirrors dashboard/app.py in the browser
+│  └─ dashboard_data.json.gz # 316,981 cleaned orders + lookup/output tables (10 MB gz)
 ├─ report/
 │  ├─ report.md / report.pdf
 │  ├─ cfo_memo.md / cfo_memo.pdf
@@ -107,21 +113,28 @@ pip install -r requirements.txt
 # 1. Rebuild all outputs, charts, cleaned parquet
 python analysis/run_analysis.py
 
-# 2. Rebuild PDFs (needs Microsoft Edge or Google Chrome for headless print-to-pdf)
+# 2. Rebuild the static dashboard data for GitHub Pages (index.html)
+python analysis/build_static_dashboard.py
+
+# 3. Rebuild PDFs (needs Microsoft Edge or Google Chrome for headless print-to-pdf)
 python analysis/build_report.py
 
-# 3. Run the dashboard
+# 4. Run the canonical Streamlit dashboard locally
 streamlit run dashboard/app.py
 ```
 
-### Deploy the live dashboard (Streamlit Community Cloud)
+### Live dashboard (no login)
 
-1. Create a **public** GitHub repo and push this folder.
-2. Go to <https://share.streamlit.io> → **New app** → pick the repo → main file `dashboard/app.py`.
-3. Deploy; the public `*.streamlit.app` URL is then added to this README and `report/report.md`.
-   The app needs no secrets or external APIs; it reads `data/delivered_dashboard.parquet` and `outputs/` from the repo (≈25 MB).
+**Live URL:** <https://souhadra.github.io/zippto-night-owl/>
 
-The dashboard filters by **city, week range, hour band, experiment group** and includes store-cost allocation toggle, KPI cards (orders, gross/net GMV, AOV, CM/order, repeat rate, on-time %, night share), unit-economics tabs, live experiment novelty, city→store drill-down with CSV download, and an **Ask the data** tab.
+It is hosted on GitHub Pages from `/index.html` and opens in incognito in ~2 seconds; it needs no account, server, API key or external service beyond the Plotly chart CDN. To keep the link instant and reliable, `index.html` + `site/app.js` are a faithful static mirror generated from the same cleaned parquet by `analysis/build_static_dashboard.py`. The canonical Streamlit implementation is `dashboard/app.py` (same filters, tabs, formulas and Ask-the-data answers); `stlite.html` runs that Streamlit app entirely in the browser via Stlite as an alternative.
+
+- Filters: **city, week range (1–16), hour band (6 bands incl. 00–04 Night), experiment group**, plus **allocate night store cost** toggle and reset.
+- KPI cards: orders, gross GMV, net GMV (incl. linked refunds), AOV, CM/order with dynamically allocated city/week store cost, repeat rate (≥2 orders in view), on-time %, night share.
+- Tabs: **Overview** (6 charts), **Unit economics** (band × city build-up, night city chart, hourly table), **Experiment** (official readout, live weekly novelty, balance/robustness tests, live slice), **Drill-down** (city → store, store × band matrix, 500-row order table, filtered CSV download), **Ask the data** (deterministic Q&A).
+- Default filters (weeks 9–16, all cities/bands/groups) reproduce Q1–Q9 and Q12; night-only gives AOV ₹475.08, CM/order −₹21.52, on-time 80.31%, repeat 85.72%, refund 2.72%.
+
+Redeploy: push to GitHub `main`; GitHub Pages serves the root of the public repo automatically (`.nojekyll`). To deploy the Streamlit source on Streamlit Community Cloud instead, point it at `dashboard/app.py` (no secrets needed; reads `data/delivered_dashboard.parquet` and `outputs/`).
 
 ## Deliverables checklist
 
@@ -131,7 +144,7 @@ The dashboard filters by **city, week range, hour band, experiment group** and i
 | M2 Unit economics by hour band and city | §3; `outputs/unit_economics_*.csv`; dashboard Unit economics tab |
 | M3 12 answers + queries | §2 + Appendix A; `outputs/answer_table.md`; `sql/02_answers.sql` |
 | M4 Experiment readout (balance, effects, CIs, novelty) | §4; `outputs/experiment_*.csv`; dashboard Experiment tab |
-| M5 Dashboard | `dashboard/app.py`; deploy instructions above |
+| M5 Dashboard | Live: <https://souhadra.github.io/zippto-night-owl/> (no login) · Streamlit source: `dashboard/app.py` · static mirror: `index.html` + `site/app.js` |
 | M6 CFO memo (1 page) | `report/cfo_memo.pdf` / §6 |
 | M7 AI judgment | §7 |
 | Bonus: day behaviour, forecast, ask-the-data | §8; `outputs/bonus_*`, `outputs/forecast_*`; dashboard tabs |

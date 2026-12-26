@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Zippto Night Owl — Live Dashboard</title>
+    <meta name="description" content="Zippto Night Owl: late-night unit economics, free-delivery experiment and forecast. Runs entirely in your browser via Stlite." />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@stlite/browser@1.16.0/build/stlite.css" />
+    <style>
+      html, body { margin: 0; padding: 0; background: #ffffff; }
+      #boot { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; color: #1f3a5f; padding: 48px; max-width: 760px; margin: 0 auto; }
+      #boot h1 { font-size: 1.55rem; margin-bottom: .4rem; }
+      #boot p { color: #52606d; line-height: 1.55; }
+      #boot .bar { height: 6px; background: #e8eef4; border-radius: 6px; overflow: hidden; margin-top: 20px; }
+      #boot .bar span { display: block; height: 100%; width: 35%; background: #178f8f; border-radius: 6px; animation: load 1.6s ease-in-out infinite; }
+      @keyframes load { 0% { transform: translateX(-110%); } 100% { transform: translateX(330%); } }
+    </style>
+  </head>
+  <body>
+    <div id="root">
+      <div id="boot">
+        <h1>🌙 Zippto Night Owl — loading live dashboard…</h1>
+        <p>This is the full Streamlit dashboard running entirely in your browser (Python via WebAssembly / Stlite).
+        First load downloads the runtime (~15–30 s); no login or server is required.</p>
+        <div class="bar"><span></span></div>
+      </div>
+    </div>
+
+    <script type="module">
+      import { mount } from "https://cdn.jsdelivr.net/npm/@stlite/browser@1.16.0/build/stlite.js";
+
+      const files = {
+        "dashboard/app.py": { url: "./dashboard/app.py" },
+        "data/delivered_dashboard.parquet": { url: "./data/delivered_dashboard.parquet" },
+        "stores.csv": { url: "./stores.csv" },
+        "customers.csv": { url: "./customers.csv" },
+        "experiment_assignment.csv": { url: "./experiment_assignment.csv" },
+        "outputs/summary.json": { url: "./outputs/summary.json" },
+        "outputs/answer_table.csv": { url: "./outputs/answer_table.csv" },
+        "outputs/experiment_main_results.csv": { url: "./outputs/experiment_main_results.csv" },
+        "outputs/experiment_balance.csv": { url: "./outputs/experiment_balance.csv" },
+        "outputs/experiment_novelty_tests.csv": { url: "./outputs/experiment_novelty_tests.csv" },
+        "outputs/forecast_4wk_weekly.csv": { url: "./outputs/forecast_4wk_weekly.csv" },
+        "outputs/answers/q02.csv": { url: "./outputs/answers/q02.csv" },
+        "outputs/answers/q04.csv": { url: "./outputs/answers/q04.csv" },
+        "outputs/answers/q05.csv": { url: "./outputs/answers/q05.csv" },
+        "outputs/answers/q06.csv": { url: "./outputs/answers/q06.csv" },
+        "outputs/answers/q07.csv": { url: "./outputs/answers/q07.csv" },
+        "outputs/answers/q09.csv": { url: "./outputs/answers/q09.csv" },
+      };
+
+      mount(
+        {
+          requirements: ["pandas", "pyarrow", "plotly"],
+          entrypoint: "dashboard/app.py",
+          files,
+          streamlitConfig: {
+            "client.toolbarMode": "viewer",
+            "theme.primaryColor": "#178f8f",
+            "theme.backgroundColor": "#ffffff",
+          },
+        },
+        document.getElementById("root"),
+      );
+    </script>
+  </body>
+</html>

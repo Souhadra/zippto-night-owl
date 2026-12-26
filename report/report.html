@@ -33,7 +33,7 @@ hr { border: none; border-top: 1px solid #d8dee6; margin: 14px 0; }
 <p><strong>Data Analyst (Gen AI) · BuildZippto Night Owl · Round 2 submission</strong></p>
 <ul>
 <li><strong>Repo:</strong> <a href="https://github.com/Souhadra/zippto-night-owl">https://github.com/Souhadra/zippto-night-owl</a></li>
-<li><strong>Live dashboard:</strong> Streamlit app (<code>dashboard/app.py</code>); live URL on submission page</li>
+<li><strong>Live dashboard:</strong> <a href="https://souhadra.github.io/zippto-night-owl/">https://souhadra.github.io/zippto-night-owl/</a></li>
 <li><strong>PDF report:</strong> <code>report/report.pdf</code> · <strong>CFO memo (1 page):</strong> <code>report/cfo_memo.pdf</code></li>
 <li><strong>Queries / answer table:</strong> <code>outputs/answer_table.md</code> and <code>outputs/answer_table.csv</code> (full SQL also in <code>sql/02_answers.sql</code>)</li>
 </ul>
@@ -654,15 +654,15 @@ Night store cost      = ₹2,300 × 16 night-enabled stores × 56 nights
 </ul>
 <hr />
 <h2 id="5-dashboard-m5">5. Dashboard (M5)</h2>
-<p>The Streamlit app is in <a href="dashboard/app.py"><code>dashboard/app.py</code></a>. It reads the cleaned delivered-order parquet (<code>data/delivered_dashboard.parquet</code>, built by <code>analysis/run_analysis.py</code>) and includes:</p>
+<p><strong>Live URL:</strong> <a href="https://souhadra.github.io/zippto-night-owl/">https://souhadra.github.io/zippto-night-owl/</a> (opens in incognito in ~2 seconds, no login).</p>
+<p>The canonical Streamlit app is in <a href="dashboard/app.py"><code>dashboard/app.py</code></a>. It reads the cleaned delivered-order parquet (<code>data/delivered_dashboard.parquet</code>, built by <code>analysis/run_analysis.py</code>) and includes:</p>
 <ul>
 <li><strong>Filters:</strong> city, week range (1–16), hour band (six bands incl. 00–04 Night), experiment group, and a toggle to allocate night store cost.</li>
 <li><strong>KPI cards:</strong> orders, gross GMV, net GMV (incl. linked refunds), AOV, CM/order (with dynamically allocated city/week store cost), repeat rate (≥2 orders in view), on-time %, night share.</li>
 <li><strong>Tabs:</strong> Overview (orders/CM by hour, weekly trends, city CM), Unit economics (band × city build-up, night city waterfall, hourly table), Experiment (live weekly novelty + official readout/balance tables + live slice), Drill-down (city → store table, store × hour-band matrix, 500-row order table, CSV download), and <strong>Ask the data</strong> (deterministic chat interface for the key questions).</li>
 <li><strong>Consistency:</strong> with default filters (weeks 9–16, all cities/bands/groups) the KPI cards reproduce Q1–Q9, Q12 and the experiment tables.</li>
 </ul>
-<p><strong>Run locally:</strong> <code>pip install -r requirements.txt &amp;&amp; streamlit run dashboard/app.py</code>
-<strong>Deploy:</strong> push repo to GitHub → Streamlit Community Cloud → New app → select <code>dashboard/app.py</code> → paste the public URL at the top of this report.</p>
+<p><strong>Hosting:</strong> GitHub Pages serves <a href="../index.html"><code>index.html</code></a> + <a href="../site/app.js"><code>site/app.js</code></a>, a static mirror generated from the same parquet by <a href="../analysis/build_static_dashboard.py"><code>analysis/build_static_dashboard.py</code></a>; <a href="../stlite.html"><code>stlite.html</code></a> runs the Streamlit app itself in the browser via Stlite. <strong>Run locally:</strong> <code>pip install -r requirements.txt &amp;&amp; streamlit run dashboard/app.py</code> (or rebuild the static mirror with <code>python analysis/build_static_dashboard.py</code>). <strong>Deploy:</strong> push to the public GitHub repo → Pages from <code>main</code>/root serves the fast static dashboard; Streamlit Community Cloud can host <code>dashboard/app.py</code> directly (no secrets required).</p>
 <hr />
 <div class="pagebreak"></div>
 
@@ -777,7 +777,7 @@ Night store cost      = ₹2,300 × 16 night-enabled stores × 56 nights
 <li>One 8-week post-launch window (56 nights), 4 Indian cities; festive/holiday effects are not modelled separately (Diwali on 8 Nov 2026 fell in week 14, affecting both experiment arms, so it largely cancels in the treatment comparison but can move weekly totals and the forecast baseline), nor are competitor or rider-supply shocks. Forecast is a statistical baseline, not causal.</li>
 <li>Delivered orders only per brief; assumptions: free-delivery fee waiver is already in <code>delivery_fee</code>; refunds are partial and linked by base order; store cost applies from launch night 1 (28 Sep) through 22 Nov (56 nights). If night store count or night eligibility changes, margin changes.</li>
 <li>163 delivered rows have discount &gt; GMV; left unchanged and flagged. AOV/refund rate denominators use gross delivered GMV.</li>
-<li><strong>Reproduce:</strong> <code>pip install -r requirements.txt</code> → <code>python analysis/run_analysis.py</code> → <code>streamlit run dashboard/app.py</code> → <code>python analysis/build_report.py</code> (rebuilds PDFs).</li>
+<li><strong>Reproduce:</strong> <code>pip install -r requirements.txt</code> → <code>python analysis/run_analysis.py</code> → <code>python analysis/build_static_dashboard.py</code> → <code>python analysis/build_report.py</code> (rebuilds PDFs); <code>streamlit run dashboard/app.py</code> runs the canonical Streamlit app locally.</li>
 </ul>
 <hr />
 <h2 id="appendix-a-sql-for-each-answer">Appendix A — SQL for each answer</h2>

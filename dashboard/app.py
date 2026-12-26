@@ -453,7 +453,7 @@ with tabs[4]:
             r = q7tab.sort_values("contribution_margin_per_night_order").iloc[0]
             return (f"{r.city} has the most negative night contribution margin: ₹{r.contribution_margin_per_night_order:.2f} per night order "
                     f"(order-level CM ₹{r.order_level_cm_per_order:.2f} − store cost ₹{r.night_store_cost_per_order:.2f}).")
-        if "margin" in ql or "contribution" in ql or "store cost" in ql or "profit" in ql or "lose" in ql or "burn" in ql:
+        if "margin" in ql or "contribution" in ql or "store cost" in ql or "profit" in ql or "lose" in ql or "losing" in ql or "burn" in ql:
             if city_hit:
                 r = q7tab[q7tab.city == city_hit].iloc[0]
                 return (f"{city_hit} night CM is ₹{r.contribution_margin_per_night_order:.2f} per night order "
