@@ -1,0 +1,9 @@
+stage,rows
+Raw order rows,340249
+Less duplicate order rows,-3702
+Unique orders,336547
+Less test orders (after dedupe),-900
+Non-test unique orders,335647
+Less cancelled orders,-8661
+"Less refund rows (kept separate, not delivered orders)",-10005
+Delivered orders after cleaning,316981

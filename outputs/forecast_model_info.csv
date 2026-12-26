@@ -1,0 +1,2 @@
+model,note,resid_sigma_Bengaluru,resid_sigma_Mumbai,resid_sigma_Gurugram,resid_sigma_Hyderabad
+Log-OLS trend + weekday,Per-city model trained on 56 nights (28 Sep - 22 Nov 2026); 80%/95% intervals use in-sample residual sigma.,14.62713412423158,14.476336143587377,7.471510459644257,9.845922602782629

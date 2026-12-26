@@ -1,0 +1,55 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<title>Zippto Night Owl — CFO memo</title><style>
+@page { size: A4; margin: 13mm 12mm 14mm 12mm; }
+* { box-sizing: border-box; }
+body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+       color: #18222f; font-size: 10.2px; line-height: 1.44; max-width: 100%; }
+h1 { color: #1f3a5f; font-size: 24px; line-height: 1.15; margin: 0 0 6px 0; border-bottom: 3px solid #178f8f; padding-bottom: 8px; }
+h2 { color: #1f3a5f; font-size: 16px; margin-top: 20px; margin-bottom: 7px; border-bottom: 1px solid #d8dee6; padding-bottom: 3px; page-break-after: avoid; }
+h3 { color: #178f8f; font-size: 12.5px; margin: 13px 0 5px 0; page-break-after: avoid; }
+p { margin: 5px 0 7px 0; }
+ul, ol { margin: 4px 0 8px 0; padding-left: 19px; }
+li { margin: 2px 0; }
+table { border-collapse: collapse; width: 100%; margin: 8px 0 12px 0; font-size: 8.8px; page-break-inside: avoid; }
+th { background: #1f3a5f; color: white; text-align: left; padding: 4px 5px; font-weight: 600; border: 1px solid #1f3a5f; }
+td { padding: 3.5px 5px; border: 1px solid #d8dee6; vertical-align: top; }
+tr:nth-child(even) td { background: #f5f8fb; }
+code { font-family: Consolas, "Courier New", monospace; font-size: 8.8px; background: #eef2f6; padding: 1px 3px; border-radius: 3px; }
+pre { background: #f4f7fa; border: 1px solid #d8dee6; border-left: 3px solid #178f8f; padding: 7px 9px; overflow-x: auto; white-space: pre-wrap; page-break-inside: avoid; margin: 6px 0 10px 0; }
+pre code { background: transparent; padding: 0; font-size: 8.5px; line-height: 1.35; }
+img { max-width: 100%; max-height: 420px; display: block; margin: 8px auto 12px auto; page-break-inside: avoid; }
+a { color: #178f8f; text-decoration: none; }
+blockquote { border-left: 3px solid #e09f3e; margin: 8px 0; padding: 4px 10px; background: #fff9ef; }
+hr { border: none; border-top: 1px solid #d8dee6; margin: 14px 0; }
+.memo h1 { font-size: 21px; }
+.memo body, .memo { font-size: 10.4px; line-height: 1.38; }
+.memo h2 { font-size: 13.5px; margin-top: 11px; margin-bottom: 4px; }
+.memo p { margin: 4px 0 5px 0; }
+.memo ul, .memo ol { margin: 3px 0 5px 0; padding-left: 17px; }
+.memo li { margin: 1.5px 0; }
+.pagebreak { page-break-before: always; }
+@media print { h2 { page-break-after: avoid; } table, img, pre { page-break-inside: avoid; } }
+</style></head><body class="memo"><h1 id="zippto-night-owl-cfo-memo">Zippto Night Owl — CFO memo</h1>
+<p><strong>To:</strong> CFO · <strong>From:</strong> Data Analytics · <strong>Re:</strong> Are late-night orders making or losing money? · <strong>Date:</strong> 23 Dec 2026</p>
+<h2 id="decision">Decision</h2>
+<p><strong>Stop the blanket night free-delivery subsidy now.</strong> Keep night operations only as a capped, measured pilot in Bengaluru and Mumbai while fixing the unit economics (night rider rate, minimum basket / paid-threshold free delivery, store-night density). Exit or renegotiate Gurugram and Hyderabad night stores unless their night order density roughly <strong>doubles</strong> (break-even needs ~+105% Hyderabad, ~+106% Gurugram, vs +3.6% Bengaluru and +20% Mumbai).</p>
+<h2 id="three-pieces-of-evidence">Three pieces of evidence</h2>
+<ol>
+<li><strong>Night loses money on every order, in every city.</strong> Since launch (28 Sep–22 Nov, 29,343 night orders), night contribution margin is <strong>−₹21.52 per order</strong> after net revenue, rider, packaging and night store cost, versus <strong>+₹97.17 per daytime order</strong>; that is <strong>−₹6.31 lakh</strong> over 8 weeks against <strong>+₹1.40 crore</strong> in the day. The cause is structural: night AOV is 17% lower (₹475 vs ₹575), night rider cost is 71% higher (₹58 vs ₹34), and night store cost is ₹70.23 per order (₹2,300 × 16 stores × 56 nights ÷ 29,343). Hyderabad (<strong>−₹52.14/order</strong>) and Gurugram (−₹50.65) are worst; Bengaluru is closest to break-even (−₹1.77).</li>
+<li><strong>Free delivery bought frequency, not customers or habit.</strong> In the customer-randomised experiment (21,098 free delivery vs 20,902 control), night orders per assigned user rose <strong>+14.85%</strong> (0.7467 vs 0.6501; 95% CI +10.1% to +19.8%; p=1.7e-10). But conversion was flat (+0.35pp, p=0.38), AOV was flat (p=0.71), and the weekly lift <strong>decayed from +36.6% in week 9 to −0.03% in week 16</strong> (trend p=5.5e-14). Baseline checks are mostly balanced; two small imbalances (pre-active +1.05pp, 2026 signup +1.16pp) do not change the effect after adjustment (0.09675 vs 0.09658).</li>
+<li><strong>The subsidy destroys contribution.</strong> Waiving the ₹25 night delivery fee cut variable contribution by <strong>₹24.73 per night order</strong> and <strong>₹12.48 per assigned user (−31%)</strong>; the free group generated ₹5.87 lakh variable contribution vs ₹8.42 lakh for control over 8 weeks, despite 2,165 extra night orders. Waived fees cost <strong>₹3.94 lakh</strong>; allocating fixed store cost per order makes free-delivery users look ₹19.26 worse, but the incremental cash effect of the experiment is <strong>−₹12.48 variable contribution per user</strong> (≈ −₹2.6 lakh over 8 weeks).</li>
+</ol>
+<h2 id="risks-and-what-would-change-the-call">Risks and what would change the call</h2>
+<ul>
+<li><strong>Evidence window:</strong> 8 weeks, 4 cities, delivered orders only. A genuine habit could take longer, but there is no retention signal by week 16 and the current subsidy costs cash monthly; it should not be funded on hope. Test a paid-threshold offer instead (e.g., free delivery above a basket threshold) in Bengaluru/Mumbai, where density is highest.</li>
+<li><strong>Fixed store costs:</strong> each night store-night costs ₹2,300 whether or not it trades; closing Gurugram/Hyderabad night stores saves cash quickly but may hurt brand and rider supply. City-level night CM is negative everywhere, so any continuation should be a capped pilot, not a national rollout.</li>
+<li><strong>Measurement caveat:</strong> randomisation had small baseline imbalances and the primary outcome excludes cancellations/refunds; both are documented and adjustment leaves the result unchanged. Cancel/refund behaviour is similar across arms.</li>
+<li><strong>Demand base:</strong> our 4-week baseline forecast is ~13,500 night orders (weeks 17–20, 95% range ~10,900–16,000), assuming no policy change.</li>
+</ul>
+<h2 id="next-steps">Next steps</h2>
+<ol>
+<li>End the blanket fee waiver; redeploy free delivery only above a minimum basket in Bengaluru/Mumbai.</li>
+<li>Renegotiate night rider rates toward the ₹34 daytime rate; review 2,300/store-night fixed cost for Hyderabad/Gurugram.</li>
+<li>Re-forecast and review in 4 weeks against a pre-registered margin and 4-week retention bar.</li>
+</ol>
+<p><em>Full workings: <code>report/report.pdf</code>, <code>outputs/answer_table.md</code>, <code>dashboard/app.py</code>.</em></p></body></html>

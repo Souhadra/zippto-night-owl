@@ -1,0 +1,11 @@
+test,value,notes
+Weeks 9-12 (first 4 weeks) lift %,22.372313484295937,Average night orders per assigned user: free vs control
+Weeks 13-16 (last 4 weeks) lift %,7.459495589923426,Effect decays over time
+Weeks 15-16 lift %,3.6650202281824473,
+Week 16 lift %,-0.02886397643856453,Effect is ~0 in final week
+Customer-level weekly slope: free minus control (orders/user/week^2),-0.003374659660388613,"Welch SE=0.0004, t=-7.52, p=5.48e-14; free slope -0.0029, control slope 0.0005"
+Pre-period adjusted treatment effect (orders/user),0.09660415120367563,"SE=0.0151, t=6.39, p=1.66e-10; unadjusted=0.09658"
+"Adjusted for pre-orders, city, 2026 signup (orders/user)",0.09675109392598545,"SE=0.0151, t=6.40, p=1.56e-10"
+"Subsidy cost of waived fees (INR, 8 weeks)",393850.0,"25 x 15,754 free-group night orders"
+"Incremental night orders (free - control, raw)",2165.0,"15,754 vs 13,589"
+"Total variable contribution, free group (INR)",586968.5802,"Control: 842,318"

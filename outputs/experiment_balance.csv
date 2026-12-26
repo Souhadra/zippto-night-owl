@@ -1,0 +1,8 @@
+metric,control,free_delivery,diff,p_value,note
+Assigned users (N),20902.0,21098.0,196.0,,"42,000 customers randomised 28 Sep 2026"
+Pre-period orders per user,3.4141230504257964,3.40757417764717,-0.006548872778626258,0.8256813902954211,"Welch t-test, pre-period = 3 Aug - 27 Sep"
+Pre-period GMV per user (INR),1972.910631996938,1961.7794449710875,-11.131187025850522,0.5337231001392787,"Welch t-test, pre-period = 3 Aug - 27 Sep"
+Pre-period AOV (INR),578.4924629099229,575.6639635771767,-2.828499332746219,0.1335284274327618,"Welch t-test, pre-period = 3 Aug - 27 Sep"
+Pre-period active user share,0.8576691225720027,0.8681865579675798,0.010517435395577146,0.0017256125093098923,"Two-proportion z-test; 1.05pp baseline imbalance (flag, see adjustment)"
+City mix (chi-square p),,,,0.49248947810412347,Chi-square p=0.492; city shares balanced
+Signed up in 2026 share,0.5311453449430676,0.542705469712769,0.011560124769701363,0.01752085677229258,Two-proportion z-test
