@@ -358,6 +358,12 @@ function kpi(label, value, delta = "") {
 }
 
 /* ------------------------------ Plotly helpers ------------------------------ */
+const TOP_LEGEND = {
+  showlegend: true,
+  legend: { orientation: "h", x: 0, xanchor: "left", y: 1.12, yanchor: "bottom", font: { size: 11 } },
+  margin: { l: 55, r: 22, t: 84, b: 48 },
+};
+
 function baseLayout(title, extra = {}) {
   return Object.assign({
     title: { text: title, font: { size: 15, color: COLORS.navy }, x: 0.01, xanchor: "left" },
@@ -427,7 +433,7 @@ function renderOverview() {
   ], baseLayout("Weekly orders and CM per order", {
     xaxis: { title: "Week", dtick: 1, gridcolor: "#eef1f5" }, yaxis: { title: "Orders", gridcolor: "#eef1f5" },
     yaxis2: { title: "INR per order", overlaying: "y", side: "right", showgrid: false },
-    showlegend: true, legend: { orientation: "h", y: 1.12, yanchor: "bottom" },
+    ...TOP_LEGEND,
   }));
 
   const cs = v.cityStats.filter((x) => x.orders > 0);
@@ -461,7 +467,7 @@ function renderOverview() {
       { type: "scatter", mode: "lines+markers", x: xs, y: traceFree, name: "free_delivery", line: { color: COLORS.teal, width: 2.5 }, marker: { size: 6 } },
     ], baseLayout("Orders by week and experiment group", {
       xaxis: { title: "Week", dtick: 1, gridcolor: "#eef1f5" }, yaxis: { title: "Orders", gridcolor: "#eef1f5" },
-      showlegend: true, legend: { orientation: "h", y: 1.12, yanchor: "bottom" },
+      ...TOP_LEGEND,
     }));
   } else {
     // Orders by hour band (all bands, reindexed in BAND_ORDER, as in the Streamlit app).
@@ -551,7 +557,7 @@ function renderExperiment() {
     { type: "scatter", mode: "lines+markers", x: nrows.map((r) => r.week), y: nrows.map((r) => r.free_delivery), name: "Free delivery", line: { color: COLORS.teal, width: 2.5 }, marker: { size: 6 } },
   ], baseLayout("Night orders per assigned user by week", {
     xaxis: { title: "Week (9 = launch)", dtick: 1, gridcolor: "#eef1f5" }, yaxis: { title: "Night orders per assigned user", gridcolor: "#eef1f5" },
-    showlegend: true, legend: { orientation: "h", y: 1.12, yanchor: "bottom" },
+    ...TOP_LEGEND,
   }));
   draw("chart-novelty-lift", [{
     type: "bar", x: nrows.map((r) => r.week), y: nrows.map((r) => r.lift_pct), marker: { color: COLORS.coral },
