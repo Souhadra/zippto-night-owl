@@ -360,13 +360,23 @@ function kpi(label, value, delta = "") {
 /* ------------------------------ Plotly helpers ------------------------------ */
 const TOP_LEGEND = {
   showlegend: true,
-  legend: { orientation: "h", x: 0, xanchor: "left", y: 1.12, yanchor: "bottom", font: { size: 11 } },
-  margin: { l: 55, r: 22, t: 84, b: 48 },
+  legend: {
+    orientation: "h",
+    xref: "container", x: 0.01, xanchor: "left",
+    yref: "container", y: 0.85, yanchor: "top",
+    font: { size: 11 },
+    itemsizing: "constant",
+  },
+  margin: { l: 55, r: 22, t: 88, b: 48 },
 };
 
 function baseLayout(title, extra = {}) {
-  return Object.assign({
-    title: { text: title, font: { size: 15, color: COLORS.navy }, x: 0.01, xanchor: "left" },
+  const base = {
+    title: {
+      text: title, font: { size: 15, color: COLORS.navy },
+      xref: "container", x: 0.01, xanchor: "left",
+      yref: "container", y: 0.97, yanchor: "top",
+    },
     font: { family: FONT, size: 12, color: "#344054" },
     paper_bgcolor: "#ffffff", plot_bgcolor: "#ffffff",
     margin: { l: 55, r: 22, t: 48, b: 48 },
@@ -375,7 +385,10 @@ function baseLayout(title, extra = {}) {
     xaxis: { gridcolor: "#eef1f5", zeroline: false },
     yaxis: { gridcolor: "#eef1f5", zeroline: false },
     autosize: true,
-  }, extra);
+  };
+  const layout = Object.assign(base, extra);
+  if (extra.title) layout.title = Object.assign({}, base.title, extra.title);
+  return layout;
 }
 function draw(id, traces, layout) {
   const el = $(id);
